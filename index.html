@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <title>AIM LAB X | Blood Strike Training</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-icon">X</span>
+        <span>AIM LAB <b>X</b><small>TRAINING SYSTEM</small></span>
+      </a>
+
+      <div class="side-label">TRAINING</div>
+      <a class="nav active" href="#dashboard"><span>◈</span> Dashboard</a>
+      <a class="nav" href="#trainer"><span>◎</span> Aim Trainer</a>
+      <a class="nav" href="#stats"><span>▥</span> Performance</a>
+
+      <div class="side-bottom">
+        <div class="status-dot"></div>
+        <div>LOCAL SYSTEM<small>Ready for training</small></div>
+      </div>
+    </aside>
+
+    <main class="main" id="dashboard">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">PLAYER TRAINING CENTER</div>
+          <h1>AIM LAB <span>X</span></h1>
+        </div>
+        <div class="player-tag">
+          <span class="online-dot"></span>
+          TRAINING MODE
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">PRECISION • SPEED • CONTROL</div>
+          <h2>OWN YOUR<br><span>AIM.</span></h2>
+          <p>Build your mouse control, improve reaction time and train for your next match.</p>
+          <a href="#trainer" class="primary-link">ENTER TRAINING <span>↗</span></a>
+        </div>
+        <div class="crosshair-art" aria-hidden="true">
+          <div class="ring ring-one"></div>
+          <div class="ring ring-two"></div>
+          <div class="ring ring-three"></div>
+          <div class="cross-line horizontal"></div>
+          <div class="cross-line vertical"></div>
+          <div class="center-dot"></div>
+          <span class="art-label">TARGET ACQUIRED</span>
+        </div>
+        <div class="hero-index">01 / TRAIN</div>
+      </section>
+
+      <section class="stats-grid" id="stats">
+        <article class="stat-card">
+          <div class="stat-heading">TOTAL SCORE <span>✳</span></div>
+          <div class="stat-value" id="totalScore">0</div>
+          <div class="stat-foot">CURRENT SESSION</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-heading">ACCURACY <span>◎</span></div>
+          <div class="stat-value" id="accuracy">0<span class="unit">%</span></div>
+          <div class="stat-foot">HITS / ALL SHOTS</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-heading">REACTION <span>ϟ</span></div>
+          <div class="stat-value" id="reaction">—<span class="unit">ms</span></div>
+          <div class="stat-foot">AVERAGE HIT TIME</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-heading">TARGETS HIT <span>◉</span></div>
+          <div class="stat-value" id="hits">0</div>
+          <div class="stat-foot">SUCCESSFUL SHOTS</div>
+        </article>
+      </section>
+
+      <section class="training-section" id="trainer">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">LIVE PRACTICE ARENA</div>
+            <h2>Training ground</h2>
+          </div>
+          <div class="live-label"><span class="online-dot"></span> <span id="arenaStatus">STANDBY</span></div>
+        </div>
+
+        <div class="control-panel">
+          <label class="control">
+            <span>TRAINING MODE</span>
+            <select id="mode">
+              <option value="flick">Flick Shots</option>
+              <option value="precision">Precision</option>
+              <option value="speed">Speed Targets</option>
+            </select>
+          </label>
+
+          <label class="control">
+            <span>SESSION TIME</span>
+            <select id="duration">
+              <option value="30">30 Seconds</option>
+              <option value="60" selected>60 Seconds</option>
+              <option value="90">90 Seconds</option>
+            </select>
+          </label>
+
+          <label class="control">
+            <span>TARGET SIZE</span>
+            <select id="targetSize">
+              <option value="large">Large</option>
+              <option value="medium" selected>Medium</option>
+              <option value="small">Small</option>
+            </select>
+          </label>
+
+          <button class="start-button" id="startBtn">▶ START SESSION</button>
+        </div>
+
+        <div class="arena" id="arena">
+          <div class="arena-grid"></div>
+          <div class="arena-hud hud-top">
+            <span>● <span id="hudState">SYSTEM READY</span></span>
+            <span>MODE: <b id="hudMode">FLICK SHOTS</b></span>
+          </div>
+
+          <div class="arena-message" id="arenaMessage">
+            <div class="message-cross">+</div>
+            <h3>READY, PLAYER?</h3>
+            <p>Select your training settings and start a session.</p>
+          </div>
+
+          <button class="target" id="target" aria-label="Aim target">
+            <span class="target-ring"></span>
+            <span class="target-core"></span>
+          </button>
+
+          <div class="arena-hud hud-bottom">
+            <span>HITS <b id="roundHits">0</b></span>
+            <span>MISSES <b id="roundMisses">0</b></span>
+            <span>TIME <b id="timeLeft">60.0</b>s</span>
+          </div>
+        </div>
+
+        <div class="arena-tip">
+          <span>ⓘ</span>
+          Click the target as quickly and accurately as possible. Clicking elsewhere counts as a miss.
+        </div>
+
+        <div class="result-panel" id="resultPanel" hidden>
+          <div class="eyebrow">SESSION COMPLETE</div>
+          <h2>TRAINING REPORT</h2>
+          <div class="result-grid">
+            <div><span>SCORE</span><b id="resultScore">0</b></div>
+            <div><span>ACCURACY</span><b id="resultAccuracy">0%</b></div>
+            <div><span>HITS</span><b id="resultHits">0</b></div>
+            <div><span>REACTION</span><b id="resultReaction">—</b></div>
+          </div>
+          <button class="start-button" id="againBtn">↻ TRAIN AGAIN</button>
+        </div>
+      </section>
+
+      <footer>
+        AIM LAB X <span>•</span> INDEPENDENT FAN-MADE TRAINING TOOL
+        <span class="footer-right">NOT AFFILIATED WITH BLOOD STRIKE</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
